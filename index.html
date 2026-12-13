@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf4f2">
+<title>心意信笺｜把想说的话，认真写给你</title>
+<style>
+:root{--rose:#ad526f;--pale:#f8e9ec;--ink:#59464c;--line:#eadcde}
+*{box-sizing:border-box}body{margin:0;background:#f7efed;color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+header{padding:15px 20px;background:#fffdfa;border-bottom:1px solid var(--line);position:sticky;top:0}header b{letter-spacing:3px;color:#805464}
+main{max-width:900px;margin:25px auto;padding:0 15px}.hero,.card{background:#fffdfa;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 10px 30px #68454a0b}
+.hero{text-align:center;background:linear-gradient(135deg,#fffaf7,#f7e9eb)}h1{font-family:serif;font-weight:500;letter-spacing:4px;color:#704c58}.sub,small{color:#9b858b;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.theme,.tone,button{border:1px solid var(--line);border-radius:24px;padding:9px 13px;background:white;color:var(--ink);cursor:pointer}.theme{border-radius:12px;text-align:left;padding:13px}.theme.active,.tone.active{background:var(--pale);border-color:#bd8294;color:var(--rose)}
+label{display:block;font-size:12px;margin:13px 0 5px}input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}textarea{min-height:150px;line-height:1.8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{background:var(--rose);color:white;border:0}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.preview{background:#fbf1f1;padding:22px;border-radius:14px}.paper{background:#fffefa;border:1px solid #eee2df;padding:28px;max-width:600px;margin:auto;min-height:280px;box-shadow:0 8px 25px #68454a12}.paper h2{text-align:center;color:#875c6a;font:22px serif}.body{white-space:pre-wrap;font:15px/2 "Songti SC",serif;min-height:150px}.sign{text-align:right;color:#9a737e}
+.saved{padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#shared{display:none}.notice{background:#f6f1eb;padding:12px;border-radius:10px;color:#8b7b70;font-size:12px;margin-top:12px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}main{margin:14px auto}.card,.hero{padding:17px}}
+@media print{header,.hero,.editor,.buttons,.notice{display:none!important}body{background:white}.paper{box-shadow:none;border:0}}
+</style></head>
+<body>
+<header><b>♡ 心意信笺</b> <small>LETTERS FROM THE HEART</small></header>
+<main>
+<section class="hero editor"><small>A LITTLE LETTER, A LOT OF HEART</small><h1>把想说的话，认真写给你</h1><div class="sub">不必完美，只要真诚。让每一份心意，都有自己的模样。</div></section>
+<section class="card editor"><h3>挑选一份心意</h3><div class="grid" id="themes">
+<button class="theme active" data-k="告白信">♡ 怦然心动<br><small>把喜欢说出口</small></button>
+<button class="theme" data-k="感谢信">✉ 真挚感谢<br><small>认真说声谢谢</small></button>
+<button class="theme" data-k="生日祝福">✿ 生日祝福<br><small>送上特别祝愿</small></button>
+<button class="theme" data-k="纪念日">✧ 纪念时刻<br><small>珍藏共同回忆</small></button>
+<button class="theme" data-k="道歉信">☁ 温柔和解<br><small>表达歉意与珍惜</small></button>
+<button class="theme" data-k="鼓励信">❀ 暖心鼓励<br><small>送上一点力量</small></button></div>
+<div class="row"><div><label>写给谁</label><input id="to" placeholder="例如：亲爱的你"></div><div><label>署名</label><input id="from" placeholder="例如：一直想你的人"></div></div>
+<label>信件语气</label><div id="tones"><button class="tone active">温柔真诚</button><button class="tone">浪漫诗意</button><button class="tone">轻松可爱</button><button class="tone">简洁走心</button></div>
+<label>开头称呼</label><input id="opening" value="亲爱的你：">
+<label>信件正文</label><textarea id="message" placeholder="把想说的话写在这里……"></textarea>
+<label>结尾的话（可选）</label><input id="ending" placeholder="例如：愿你每天都开心">
+<div class="buttons"><button class="primary" id="save">保存到我的信笺</button><button id="clear">重新写一封</button><button id="share">生成分享链接</button><button id="print">打印 / 保存 PDF</button></div>
+<div class="notice">草稿和收藏保存在当前浏览器。分享链接包含信件文字，任何拿到链接的人都可以阅读，请勿填写敏感信息。</div></section>
+<section class="card editor"><h3>信笺预览</h3><div class="preview"><div class="paper"><small style="display:block;text-align:center;letter-spacing:3px">A LETTER FOR YOU</small><h2 id="ptitle">一封怦然心动的信</h2><div class="body" id="pbody">在上方写下你的心意，这里会即时呈现。</div><div class="sign" id="psign"></div><div style="text-align:center;color:#c58b9c">♡</div></div></div></section>
+<section class="card editor"><h3>我的信笺</h3><div id="list"></div><button id="backup">导出收藏备份</button><input type="file" id="restore" accept="application/json"></section>
+<section id="shared"><div class="hero"><h1>你收到一封心意信笺</h1><p>请慢慢读，愿这份心意温柔抵达。</p></div><div class="preview"><div class="paper"><small style="display:block;text-align:center">A LETTER FOR YOU</small><h2 id="stitle"></h2><div class="body" id="sbody"></div><div class="sign" id="ssign"></div></div></div><div class="buttons" style="justify-content:center"><button id="copy">复制信件内容</button><button onclick="print()">打印 / 保存 PDF</button></div></section>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);let kind='告白信',tone='温柔真诚';const titles={'告白信':'一封怦然心动的信','感谢信':'一封真挚感谢的信','生日祝福':'写给特别的生日祝福','纪念日':'写给纪念日的你','道歉信':'一封温柔的和解信','鼓励信':'送给你的暖心鼓励'};
+const read=()=>{try{return JSON.parse(localStorage.getItem('xyj_saved')||'[]')}catch{return []}};
+const data=()=>({id:Date.now().toString(),kind,tone,to:$('to').value,from:$('from').value,opening:$('opening').value,message:$('message').value,ending:$('ending').value});
+const full=d=>(d.opening||('亲爱的'+(d.to||'你')+'：'))+'\n\n'+(d.message||'')+(d.ending?'\n\n'+d.ending:'')+(d.from?'\n\n—— '+d.from:'');
+function preview(){let d=data();$('ptitle').textContent=titles[kind];$('pbody').textContent=d.message?full(d):'在上方写下你的心意，这里会即时呈现。';$('psign').textContent=d.from?'—— '+d.from:'';localStorage.setItem('xyj_draft',JSON.stringify(d))}
+function render(){let a=read();$('list').innerHTML=a.length?a.map(d=>`<div class="saved"><span><b>${esc(d.to||'未命名')} · ${esc(d.kind)}</b><br><small>${esc((d.message||'').slice(0,35))}</small></span><span><button data-open="${d.id}">打开</button> <button data-del="${d.id}">删除</button></span></div>`).join(''):'<small>还没有收藏的信件。</small>'}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch{let x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}}
+document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('.theme').forEach(x=>x.classList.toggle('active',x===b));preview()});
+document.querySelectorAll('.tone').forEach(b=>b.onclick=()=>{tone=b.textContent;document.querySelectorAll('.tone').forEach(x=>x.classList.toggle('active',x===b));preview()});
+['to','from','opening','message','ending'].forEach(id=>$(id).oninput=preview);
+$('save').onclick=()=>{let d=data();if(!d.message.trim())return alert('请先写下信件正文');let a=read();a.unshift(d);localStorage.setItem('xyj_saved',JSON.stringify(a));render();alert('已保存到我的信笺')};
+$('clear').onclick=()=>{if(!confirm('确定清空当前内容？'))return;['to','from','message','ending'].forEach(id=>$(id).value='');$('opening').value='亲爱的你：';preview()};
+$('share').onclick=async()=>{let d=data();if(!d.message.trim())return alert('请先写下信件正文');let b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');let u=location.href.split('#')[0]+'#letter='+b;await copy(u);alert('分享链接已复制，可以发给朋友')};
+$('print').onclick=()=>print();
+$('list').onclick=e=>{let id=e.target.dataset.open||e.target.dataset.del;if(!id)return;let a=read();if(e.target.dataset.del){if(confirm('确定删除这封信吗？')){localStorage.setItem('xyj_saved',JSON.stringify(a.filter(x=>x.id!==id)));render()}}else{let d=a.find(x=>x.id===id);if(d){kind=d.kind;tone=d.tone;$('to').value=d.to;$('from').value=d.from;$('opening').value=d.opening;$('message').value=d.message;$('ending').value=d.ending;preview();scrollTo({top:0,behavior:'smooth'})}}};
+$('backup').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(read(),null,2)],{type:'application/json'}));a.href=u;a.download='心意信笺备份.json';a.click();URL.revokeObjectURL(u)};
+$('restore').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x))throw 0;localStorage.setItem('xyj_saved',JSON.stringify([...read(),...x]));render();alert('导入成功')}catch{alert('备份文件格式不正确')}};
+$('copy').onclick=()=>copy($('sbody').textContent+'\n'+$('ssign').textContent);
+function shared(){try{let s=location.hash.match(/letter=([\w-]+)/)?.[1];if(!s)return;let d=JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));$('stitle').textContent=titles[d.kind]||'一封心意信';$('sbody').textContent=full(d);$('ssign').textContent=d.from?'—— '+d.from:'';document.querySelectorAll('.editor').forEach(x=>x.style.display='none');$('shared').style.display='block'}catch{}}
+let draft;try{draft=JSON.parse(localStorage.getItem('xyj_draft'))}catch{}if(draft){kind=draft.kind||kind;['to','from','opening','message','ending'].forEach(id=>$(id).value=draft[{to:'to',from:'from',opening:'opening',message:'message',ending:'ending'}[id]]||'');tone=draft.tone||tone}preview();render();shared();
+})();
+</script></body></html>
